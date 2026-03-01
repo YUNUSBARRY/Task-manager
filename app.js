@@ -17,9 +17,6 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
 
 // Routes
-app.get("/hello", (req, res) => {
-  res.send("Task manager");
-});
 
 app.use("/api/v1/tasks", taskRoutes);
 

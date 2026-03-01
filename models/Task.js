@@ -5,9 +5,15 @@ const Schema = mongoose.Schema;
 const TaskSchema = new Schema({
   name: {
     type: String,
-    required: true,
+    required: [true, "Name cannot be empty"],
+    trim: true,
+    maxlength: [20, "Name cannot be more than 20 characters"],
   },
-  completed: Boolean,
+  completed: {
+    type: Boolean,
+    default: false,
+
+  },
 });
 
-module.exports = mongoose.model("Task", TaskSchema)
+module.exports = mongoose.model("Task", TaskSchema);
